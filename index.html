@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 18th Birthday My love</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Italiana&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+html,body{
+margin:0;
+padding:0;
+min-height:100%;
+overflow-x:hidden;
+overflow-y:auto;
+-webkit-overflow-scrolling:touch;
+font-family:'Quicksand',sans-serif;
+background:#ffe4ec;
+}
+
+*, *::before, *::after {
+box-sizing: border-box;
+}
+
+/* Pages */
+.page{
+position:relative;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px 15px 40px;
+overflow-x:hidden;
+background:#ffe4ec;
+min-height:100vh;
+}
+
+.page.active{
+display:flex;
+}
+
+#page0{
+background:#000;
+}
+
+/* ========= ERROR PAGE ========= */
+#error-page{
+background:#000;
+color:#fff;
+text-align:center;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.glitch{
+font-size:55px;
+font-weight:700;
+position:relative;
+animation:glitch 1s infinite;
+letter-spacing:4px;
+}
+
+@keyframes glitch{
+0%{text-shadow:3px 0 red,-3px 0 cyan;}
+25%{text-shadow:-3px 0 red,3px 0 cyan;}
+50%{text-shadow:3px 0 red,-3px 0 cyan;}
+75%{text-shadow:-3px 0 red,3px 0 cyan;}
+100%{text-shadow:3px 0 red,-3px 0 cyan;}
+}
+
+.retry-btn{
+margin-top:30px;
+padding:14px 35px;
+border:1px solid #fff;
+background:#000;
+color:#fff;
+cursor:pointer;
+transition:.3s;
+}
+
+.retry-btn:hover{
+background:#fff;
+color:#000;
+}
+
+/* ========= MAIN THEME ========= */
+.pretty{
+width:100%;
+max-width:1000px;
+margin:20px auto;
+background:linear-gradient(135deg,#fff7fb,#ffe4ec,#ffe4ec);
+color:#e11d48;
+text-align:center;
+box-shadow:0 40px 120px rgba(225,29,72,.14);
+backdrop-filter: blur(8px);
+animation:floaty 8s ease-in-out infinite;
+border-radius:30px;
+padding:40px 30px;
+}
+
+.title{
+font-family:'Italiana',serif;
+font-size:clamp(2.5rem, 6vw, 55px);
+margin-bottom:5px;
+letter-spacing: 1px;
+text-shadow: 0 5px 20px rgba(255,255,255,.35);
+}
+
+.subtitle{
+font-size:clamp(1.25rem, 3vw, 22px);
+margin-bottom:20px;
+}
+
+.btn{
+padding:14px 30px;
+background:#fb7185;
+color:white;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-size:18px;
+box-shadow:0 18px 40px rgba(251,113,133,.25);
+transition:transform .3s, box-shadow .3s;
+animation:floaty 8s ease-in-out infinite;
+}
+
+.btn:hover{
+transform:translateY(-4px) scale(1.05);
+box-shadow:0 24px 50px rgba(251,113,133,.35);
+}
+
+/* Nav */
+.nav{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+display:none;
+gap:12px;
+z-index:999;
+}
+
+.nav button{
+width: 30px;
+height: 30px;
+border:none;
+border-radius:50%;
+background:#fb7185;
+color:white;
+cursor:pointer;
+display:flex;
+justify-content:center;
+align-items:center;
+box-shadow:0 15px 30px rgba(251,113,133,.25);
+transition:transform .3s, box-shadow .3s;
+animation:floaty 8s ease-in-out infinite;
+}
+
+.nav button:hover{
+transform:translateY(-3px);
+box-shadow:0 20px 40px rgba(251,113,133,.30);
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+color:pink;
+font-size:20px;
+opacity:.7;
+animation:floatUp 7s linear forwards;
+pointer-events:none;
+z-index:998;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:15px;
+width:100%;
+max-width:1000px;
+margin-top:20px;
+line-height: 0;
+transform-style: preserve-3d;
+}
+
+.gallery img{
+width:100%;
+aspect-ratio:4 / 3;
+object-fit:cover;
+border-radius:14px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+cursor: pointer;
+display: block;
+transition:transform .3s, box-shadow .3s;
+animation:floaty 8s ease-in-out infinite;
+}
+
+.gallery img:hover{
+transform:translateY(-6px) scale(1.02);
+box-shadow:0 22px 45px rgba(0,0,0,.26);
+}
+
+.message{
+max-width:760px;
+font-size:22px;
+line-height:1.8;
+font-family:'Cormorant Garamond',serif;
+animation:floaty 8s ease-in-out infinite;
+}
+
+.heart-btn{
+width: 50px;
+height: 50px;
+border:none;
+border-radius:50%;
+background:#fb7185;
+color:white;
+cursor:pointer;
+display:none;
+justify-content:center;
+align-items:center;
+font-size:28px;
+transition:transform 0.3s, box-shadow .3s;
+position:fixed;
+bottom:5px;
+left:50%;
+transform:translateX(-50%);
+z-index:999;
+box-shadow:0 18px 40px rgba(251,113,133,.30);
+animation:floaty-center 8s ease-in-out infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+@keyframes floaty{
+0%, 100%{transform: translateY(0px);} 
+50%{transform: translateY(-8px);}
+}
+
+@keyframes floaty-center{
+0%, 100%{transform: translateX(-50%) translateY(0px);} 
+50%{transform: translateX(-50%) translateY(-8px);}
+}
+
+.message{
+max-width:760px;
+font-size:22px;
+line-height:1.8;
+font-family:'Cormorant Garamond',serif;
+}
+
+.heart-btn{
+width: 50px;
+height: 50px;
+border:none;
+border-radius:50%;
+background:#fb7185;
+color:white;
+cursor:pointer;
+display:none;
+justify-content:center;
+align-items:center;
+font-size:28px;
+transition:transform 0.3s, box-shadow .3s;
+position:fixed;
+bottom:5px;
+left:50%;
+transform:translateX(-50%);
+z-index:999;
+box-shadow:0 18px 40px rgba(251,113,133,.30);
+animation:floaty-center 8s ease-in-out infinite;
+}
+
+.heart-btn:hover{
+transform:translateX(-50%) scale(1.1);
+box-shadow:0 24px 45px rgba(251,113,133,.35);
+}
+
+@media (max-width: 640px) {
+.title{font-size:2.7rem;}
+.subtitle{font-size:1.15rem;}
+.pretty{padding:25px 18px; margin:15px auto;}
+.gallery{grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px;}
+.btn{width:100%; max-width:260px;}
+.message{font-size:18px; padding:0 8px;}
+.page{padding:15px 10px 35px;}
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.9);
+}
+
+.modal-content {
+  margin: auto;
+  display: block;
+  max-width: 90%;
+  max-height: 90%;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 35px;
+  color: #f1f1f1;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+  color: #bbb;
+  text-decoration: none;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<audio id="bg-music" src="assets/Lana%20Del%20Rey%20-%20Margaret%20(Audio)%20ft.%20Bleachers.mp3" loop preload="auto"></audio>
+
+<!-- PAGE 0 ERROR -->
+<section class="page active" id="page0">
+<div id="error-page">
+<div class="glitch">SYSTEM ERROR</div>
+<p style="margin-top:20px;">Website Failed To Load...</p>
+<p style="opacity:.6">Please Retry</p>
+<button class="retry-btn" onclick="startSurprise()">RETRY</button>
+</div>
+</section>
+
+<!-- PAGE 1 INTRO -->
+<section class="page pretty" id="page1">
+<h1 class="title">Happy 18th Birthday</h1>
+<p class="subtitle">To my beautiful love</p>
+<button class="btn" onclick="nextPage()">Open Your Surprise</button>
+</section>
+
+<!-- PAGE 2 MESSAGE -->
+<section class="page pretty" id="page2">
+<h1 class="title">A little note of affection</h1>
+<p class="message">
+HAPPYYYY HAPPYYYY 18TH BIRTHDAY MYYYLOVEEE, paspas kaayo ang time noh baby? and today is the day your turn 18, you’ve reached your new chapter/journey beb, there will be new responsibilities and problems you had to face, but be strong always ha. I am so proud sayo because there were times na you doubted yourself and dili pabor ang time saimo, but you never gave up and yet you kept going. Stay healthy and prettyyy baby, i always pray na ma achieve nimo tanan imong gusto and makuha nimo ang mga dreams nimo, i will always be your supporter sa tanan nimong gusto baby. I’m sorrryyy if wala ko sa debut nimo ha pero para pud saato be since we knew na strict kaayo imong parents. I will always pray for your health and the problems your facing rn na ma okay na, i’ll support you so loudly and will always be by your side. I’m so thankful you came into my life, baby. 
+
+</p>
+<p class="message">AGAIN HAPPYYYY HAPPYYY 18TH BIRTHDAYYYY MYYLOVEEE</p>
+<p class="message"></p>-Vince</p>
+</section>
+
+<!-- PAGE 3 GALLERY 1 -->
+<section class="page pretty" id="page3">
+<h1 class="title">My Favorite images of yours ♡</h1>
+<div class="gallery">
+<img src="assets/1.jpg">
+<img src="assets/2.jpg">
+<img src="assets/3.jpg">
+<img src="assets/4.jpg">
+<img src="assets/5.jpg">
+<img src="assets/6.jpg">
+<img src="assets/7.jpg">
+<img src="assets/8.jpg">
+<img src="assets/9.jpg">
+<img src="assets/10.jpg">
+<img src="assets/11.jpg">
+<img src="assets/12.jpg">
+</div>
+</section>
+
+<!-- PAGE 4 GALLERY 2 -->
+<section class="page pretty" id="page4">
+<h1 class="title">Here's more ♡</h1>
+<div class="gallery">
+<img src="assets/13.jpg">
+<img src="assets/14.jpg">
+<img src="assets/15.jpg">
+<img src="assets/16.jpg">
+<img src="assets/17.jpg">
+<img src="assets/18.jpg">
+<img src="assets/19.jpg">
+<img src="assets/20.jpg">
+<img src="assets/21.jpg">
+<img src="assets/22.jpg">
+<img src="assets/23.jpg">
+<img src="assets/24.jpg">
+</div>
+</section>
+
+<!-- PAGE 5 OUTRO -->
+<section class="page pretty" id="page5">
+<h1 class="title">Happy Sweet 18</h1>
+<p class="message">
+Thank you for being the most beautiful part of my life.<br><br>
+
+May this new chapter bring you endless joy, love, success, and beautiful memories.<br><br>
+
+No matter where life takes us, I’ll always be cheering for you and loving you.<br><br>
+
+Always & Forever ♡<br><br> 
+
+love, Vince
+</p>
+
+</section>
+
+<!-- NAV -->
+<div class="nav" id="nav">
+<button onclick="prevPage()">← </button>
+<button onclick="nextPage()"> →</button>
+</div>
+
+<!-- HEART BUTTON -->
+<button class="heart-btn" id="heart-btn" onclick="showPage(0)">♡</button>
+
+<!-- MODAL -->
+<div id="image-modal" class="modal">
+  <span class="close">&times;</span>
+  <img class="modal-content" id="modal-img">
+</div>
+
+<script>
+let currentPage = 0;
+const totalPages = 6;
+
+function showPage(num){
+if(num < 0 || num >= totalPages) return;
+
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
+
+document.getElementById('page'+num).classList.add('active');
+currentPage = num;
+
+document.body.style.background = num === 0 ? '#000' : '#fff';
+
+// Hide nav on error page, intro page, and last page; show heart button on last page
+if(num === 0 || num === 1 || num === totalPages - 1){
+document.getElementById('nav').style.display = 'none';
+} else {
+document.getElementById('nav').style.display = 'flex';
+}
+
+if(num === totalPages - 1){
+document.getElementById('heart-btn').style.display = 'flex';
+} else {
+document.getElementById('heart-btn').style.display = 'none';
+}
+}
+
+function startSurprise(){
+document.body.style.background="#fff";
+document.getElementById('nav').style.display="flex";
+showPage(1);
+startHearts();
+startMusic();
+}
+
+function startMusic(){
+const music = document.getElementById('bg-music');
+if(!music) return;
+music.volume = 0.3;
+if (music.readyState >= 2) {
+music.currentTime = 66;
+} else {
+music.addEventListener('canplay', ()=>{ music.currentTime = 66; }, { once: true });
+}
+const playPromise = music.play();
+if(playPromise !== undefined){
+playPromise.catch(()=>{});
+}
+}
+
+function nextPage(){
+if(currentPage < totalPages-1){
+showPage(currentPage+1);
+}
+}
+
+function prevPage(){
+if(currentPage > 1){
+showPage(currentPage-1);
+}
+}
+
+/* Hearts */
+function startHearts(){
+setInterval(()=>{
+let heart=document.createElement('div');
+heart.className='heart';
+heart.innerHTML='♥';
+heart.style.left=Math.random()*100+'vw';
+heart.style.fontSize=(15+Math.random()*25)+'px';
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+
+},450);
+}
+
+/* Keyboard nav */
+document.addEventListener('keydown',e=>{
+if(currentPage===0) return;
+
+if(e.key==="ArrowRight") nextPage();
+if(e.key==="ArrowLeft") prevPage();
+});
+
+/* Image Modal */
+const modal = document.getElementById('image-modal');
+const modalImg = document.getElementById('modal-img');
+const closeBtn = document.querySelector('.close');
+
+document.querySelectorAll('.gallery img').forEach(img => {
+  img.addEventListener('click', () => {
+    modal.style.display = 'block';
+    modalImg.src = img.src;
+  });
+});
+
+closeBtn.onclick = () => modal.style.display = 'none';
+
+modal.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; }
+</script>
+
+</body>
+</html>
